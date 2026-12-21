@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第 3 章 需求分析 · 数字教材 · ClassFlow 演示站</title>
+<link rel="stylesheet" href="../../assets/classflow.css">
+</head>
+<body>
+<div class="cf-page">
+
+  <div class="cf-hero">
+    <h1>第 3 章 · 需求分析</h1>
+    <p>结构化分析方法：从业务流程到数据流程，再到数据字典与加工说明。</p>
+    <div class="cf-nav"><a href="../数字教材/ch03.html" style="background:#f0f1f3;color:#053e2c;padding:4px 10px;border-radius:4px"><b>进入教材详细内容</b> → 教材第3章：系统需求分析</a><a href="../数字教材/index.html">教材门户</a></div>
+    <div class="cf-nav"><a href="index.html">返回首页</a><a href="ch02.html">上一章</a><a href="ch04.html">下一章</a></div>
+  </div>
+
+  <h2>3.1 需求获取的常用手段</h2>
+  <div class="cf-card">
+    <p>需求获取回答的是「用户到底要什么」。常用手段有访谈、问卷、观察、文档研读、原型确认与标杆对比六类。
+       各自的适用场景并不相同：访谈适合获取深层动机但样本小、易受表达影响；问卷覆盖面大但难以追问；
+       观察能发现用户自己都没意识到的替代行为（workaround）；原型确认则用于把抽象需求变成可评判的具体物。</p>
+    <p>判断需求是否获取充分，可用一个简单标准：<b>能否对每条需求写出可验证的验收条件</b>。
+       写不出验收条件的需求，通常意味着还有隐含前提没问出来。</p>
+  </div>
+
+  <h2>3.2 数据流程图的绘制要点</h2>
+  <div class="cf-card">
+    <p>数据流程图（DFD）用外部实体、加工、数据存储、数据流四类符号描述「数据如何被流动与变换」。
+       绘制时最容易犯的三个错误是：</p>
+    <ul>
+      <li>把控制流画成数据流（例如「点击提交按钮」不是数据流，「提交表单内容」才是）；</li>
+      <li>分层不平衡，子图的输入输出与父图对应加工不一致；</li>
+      <li>数据存储与外部实体之间直接连线，跳过了加工环节。</li>
+    </ul>
+    <p>本项目 ClassFlow 的 DFD 见 <code>02-需求分析.md</code> 第 4 节，分层到第三层，
+       对应「名单导入」「互动同步」「统计导出」「归档入仓」四条主链路。</p>
+  </div>
+
+  <h2>3.3 需求规格说明书的结构</h2>
+  <div class="cf-card">
+    <p>功能需求与非功能需求要分开编号，且都必须可追踪。本项目的编号体系为
+       <code>FR-01~FR-24</code> 与 <code>NFR-01~NFR-13</code>，
+       向上追溯到 <code>UC01~UC20</code> 用例，向下追溯到测试用例 <code>TC-{N,B,E,S,C,R}-序号</code>。
+       这一可追踪链是「文档与实现一致」的前提，也是考核评分中「需求覆盖」项的依据。</p>
+  </div>
+
+  <h2>本章自测</h2>
+  <div class="cf-card">
+    <p>1）为什么问卷难以替代观察？请举一个「用户不会主动说」的需求例子。<br>
+       2）DFD 分层平衡检查具体检查什么？<br>
+       3）「系统响应时间不超过 3 秒」属于哪一类需求？它缺了什么才变得可验证？</p>
+    <p>教师可通过右下角悬浮条的 <b>互 互动</b> 现场发题，学生进入课堂后作答，
+       教师端查看选项分布与正确率；也可用 <b>点 点名</b> 做可复现的随机点名。</p>
+  </div>
+
+</div>
+<script src="../../src/classflow-core.js"></script>
+<script src="../../deploy/classflow-deploy.js"></script>
+<script src="../../src/classflow-config.js"></script>
+<script src="../../src/classflow-auth.js"></script>
+<script src="../../src/classflow-live.js"></script>
+<script src="../../src/classflow-archive.js"></script>
+<script src="../../mock/cloud-mock.js"></script>
+<script src="../../src/classflow-cloud.js"></script>
+<script src="../../src/classflow.js"></script>
+</body>
+</html>

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>教师发起课堂 · ClassFlow 课堂平台</title>
+<meta name="description" content="ClassFlow 课堂平台 · 教师与学生登录入口（离线演示）">
+<link rel="stylesheet" href="../../assets/classflow.css">
+</head>
+<body class="cf-portal" data-cf-portal="launch">
+
+  <div class="cf-portal-hero">
+    <span class="cf-portal-badge">云课堂 · 教师端</span>
+    <h1>发起一堂课</h1>
+    <p>自定义课堂号与课堂加入码，生成后把课堂号与加入码发送给学生即可开课</p>
+  </div>
+
+  <section class="cf-login-card" style="width:min(560px,100%)">
+    <h2><span class="cf-role-tag">教师</span>课堂设置</h2>
+    <p class="cf-lead">演示环境课堂号与加入码一律 TEST- 前缀。</p>
+    <label class="cf-field" for="fcName"><span>教师姓名 / 称呼</span>
+      <input id="fcName" name="fcName" type="text" maxlength="40" autocomplete="off" placeholder="例如：宫老师"></label>
+    <label class="cf-field" for="fcRoom"><span>课堂号（自定义）</span>
+      <input id="fcRoom" name="fcRoom" type="text" maxlength="24" autocomplete="off" placeholder="TEST-ISAD"></label>
+    <div class="cf-field">
+      <span id="fcModeLabel">学生加入码方式</span>
+      <div class="cf-role-switch" role="group" aria-labelledby="fcModeLabel">
+        <button type="button" id="fcModeAuto" class="on" aria-pressed="true">自动生成</button>
+        <button type="button" id="fcModeCustom" aria-pressed="false">自定义加入码</button>
+      </div>
+    </div>
+    <div id="fcCustomWrap" hidden>
+      <label class="cf-field" for="fcJoin"><span>自定义学生加入码</span>
+        <input id="fcJoin" name="fcJoin" type="text" maxlength="20" autocomplete="off" placeholder="TEST-2026A"></label>
+      <p class="cf-sub" id="fcJoinHint">须以 TEST- 开头，后接 4–12 位大写字母或数字；未写 TEST- 会自动补全。</p>
+    </div>
+    <label class="cf-field" for="fcCode"><span>教师口令</span>
+      <input id="fcCode" name="fcCode" type="password" maxlength="60" autocomplete="off" placeholder="现场口述的教师口令"></label>
+    <button type="button" class="cf-btn" id="fcBtn">发起课堂并生成加入码</button>
+    <p class="cf-portal-msg" id="fcMsg" role="status" aria-live="polite"></p>
+    <p class="cf-alt"><a href="课堂入口.html">教师 / 学生登录窗口</a> · <a href="index.html">返回教材首页</a></p>
+  </section>
+
+  <section class="cf-result" id="fcResult" hidden aria-live="polite"></section>
+
+  <div class="cf-portal-foot">
+    加入码有时效与人数上限，超限或过期会被拒绝
+  </div>
+
+</div>
+<script src="../../src/classflow-core.js"></script>
+<script src="../../src/classflow-config.js"></script>
+<script src="../../src/classflow-auth.js"></script>
+<script src="../../src/classflow-portal.js"></script>
+</body>
+</html>

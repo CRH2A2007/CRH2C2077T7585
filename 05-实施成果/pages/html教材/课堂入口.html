@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>课堂入口 · ClassFlow 课堂平台</title>
+<meta name="description" content="云端课堂平台·教师与学生登录入口">
+<link rel="stylesheet" href="../../assets/classflow.css">
+</head>
+<body class="cf-portal" data-cf-portal="entry">
+
+  <div class="cf-portal-hero">
+    <span class="cf-portal-badge">云端课堂平台</span>
+    <h1>欢迎进入课堂</h1>
+    <p>请选择你的身份：教师登录 ； 学生登录 </p>
+  </div>
+
+  <div class="cf-login-grid">
+
+    <section class="cf-login-card" aria-labelledby="tpTitle">
+      <h2 id="tpTitle"><span class="cf-role-tag">教师</span>教师登录</h2>
+      <p class="cf-lead">校验教师口令，签发短时效票据，并发放学生加入码。</p>
+      <label class="cf-field" for="tpRoom"><span>课堂号</span>
+        <input id="tpRoom" name="tpRoom" type="text" maxlength="24" autocomplete="off" placeholder="TEST-ISAD"></label>
+      <label class="cf-field" for="tpName"><span>教师姓名 / 称呼</span>
+        <input id="tpName" name="tpName" type="text" maxlength="40" autocomplete="off" placeholder="例如：宫老师"></label>
+      <label class="cf-field" for="tpCode"><span>教师口令</span>
+        <input id="tpCode" name="tpCode" type="password" maxlength="60" autocomplete="off" placeholder="现场口述的教师口令"></label>
+      <button type="button" class="cf-btn" id="tpBtn">进入教师端</button>
+      <p class="cf-portal-msg" id="tpMsg" role="status" aria-live="polite"></p>
+      <p class="cf-alt">要自定义课堂号与学生加入码？<a href="发起课堂.html">去发起课堂</a></p>
+    </section>
+
+    <section class="cf-login-card" aria-labelledby="stTitle">
+      <h2 id="stTitle"><span class="cf-role-tag stu">学生</span>学生进入课堂</h2>
+      <p class="cf-lead">输入课堂号与学生加入码，姓名与名单一致时自动绑定学号。</p>
+      <label class="cf-field" for="stRoom"><span>课堂号</span>
+        <input id="stRoom" name="stRoom" type="text" maxlength="24" autocomplete="off" placeholder="TEST-ISAD"></label>
+      <label class="cf-field" for="stName"><span>姓名</span>
+        <input id="stName" name="stName" type="text" maxlength="40" autocomplete="off" placeholder="例如：陈华"></label>
+      <label class="cf-field" for="stCode"><span>学生加入码</span>
+        <input id="stCode" name="stCode" type="text" maxlength="20" autocomplete="off" placeholder="教师发放的加入码，如 TEST-XXXX"></label>
+      <button type="button" class="cf-btn" id="stBtn">加入课堂</button>
+      <p class="cf-portal-msg" id="stMsg" role="status" aria-live="polite"></p>
+      <p class="cf-alt">教师还没有发起课堂？<a href="发起课堂.html"></a></p>
+    </section>
+
+  </div>
+
+  <section class="cf-result" id="portalResult" hidden aria-live="polite"></section>
+
+  <div class="cf-portal-foot">
+    <a href="index.html">返回教材首页</a> · 云端课堂平台登录界面
+  </div>
+
+</div>
+<script src="../../src/classflow-core.js"></script>
+<script src="../../src/classflow-config.js"></script>
+<script src="../../src/classflow-auth.js"></script>
+<script src="../../src/classflow-portal.js"></script>
+</body>
+</html>

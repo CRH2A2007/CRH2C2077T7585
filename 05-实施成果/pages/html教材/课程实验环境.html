@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>平台与工具说明 · ClassFlow 演示站</title>
+<link rel="stylesheet" href="../../assets/classflow.css">
+</head>
+<body>
+<div class="cf-page">
+
+  <div class="cf-hero">
+    <h1>平台与工具说明</h1>
+    <p>本节为离线演示站的课程骨架页，用于让悬浮条「练习」面板的链接全部可达。</p>
+    <div class="cf-nav"><a href="index.html">返回首页</a></div>
+  </div>
+
+  <h2>本节要点</h2>
+  <div class="cf-card">
+    <ul>
+      <li>浏览器：Chrome / Edge 最新稳定版，需允许本地存储</li>
+      <li>静态服务：Python 内置 http.server 即可，无额外依赖</li>
+      <li>数据中转：可选 BaaS 云三表；离线时使用本机模拟云端</li>
+      <li>版本管理：Git，仓库坐标由每位同学自建，禁止使用生产仓库</li>
+    </ul>
+  </div>
+
+  <h2>课堂互动</h2>
+  <div class="cf-card">
+    <p>点右下角 <b>CF</b> 悬浮条：<b>名</b> 导入名单 · <b>互</b> 进入课堂收发飘字与选择题 · <b>点</b> 可复现随机点名 · <b>练</b> 章节练习入口 · <b>档</b> 脱敏归档本节课数据。</p>
+    <div class="cf-note">演示环境为离线模式，数据仅存于本机浏览器；</div>
+  </div>
+
+</div>
+<script src="../../src/classflow-core.js"></script>
+<script src="../../deploy/classflow-deploy.js"></script>
+<script src="../../src/classflow-config.js"></script>
+<script src="../../src/classflow-auth.js"></script>
+<script src="../../src/classflow-live.js"></script>
+<script src="../../src/classflow-archive.js"></script>
+<script src="../../mock/cloud-mock.js"></script>
+<script src="../../src/classflow-cloud.js"></script>
+<script src="../../src/classflow.js"></script></body>
+</html>

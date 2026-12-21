@@ -1,0 +1,272 @@
+/* ClassFlow 样式（v1.2 · 深绿主题）
+   说明：界面样式源自基线数字教材样式表，v1.2 起统一改为深绿色系
+   （--dark/#0E3B2B 深松绿、--teal/#14543C 课堂绿、--teal2/#1F7553 浅绿），
+   并在文件头内联主题变量与基础排版，使 pages/ 下的页面可脱离教材站点独立运行。
+   文件末尾为演示包新增段落 A/B/C：新增界面类、375px 窄屏适配、对比度修正；
+   段落 D 为 v1.2 新增：课堂入口页与登录卡片（深绿主题）。
+   全部文本配对的对比度均按 WCAG 公式复算，正文 ≥ 4.5:1。 */
+:root{
+  --dark:#0E3B2B; --teal:#14543C; --teal2:#1F7553; --accent:#B4532A;
+  --gold:#D9A441; --light:#F1F7F3; --card:#FFFFFF; --ink:#16241E;
+  --mute:#4C6258; --line:#C6DCCF; --ok:#1F7553; --bad:#B3261E;
+  --maxw:980px;
+}
+/* 嵌入宿主页面（pages/数字教材/）时的主题隔离：宿主样式表在 :root 上有同名变量，
+   这里在 ClassFlow 自身容器（悬浮条 / 弹窗 / 飘字层 / 提示条）上再声明一份，
+   保证工具条组件始终沿用深绿主题，同时不改变宿主页面自身的配色。 */
+.cf-dock,.cf-modal,.cf-toast,.cf-danmaku{
+  --dark:#0E3B2B; --teal:#14543C; --teal2:#1F7553; --accent:#B4532A;
+  --gold:#D9A441; --light:#F1F7F3; --card:#FFFFFF; --ink:#16241E;
+  --mute:#4C6258; --line:#C6DCCF; --ok:#1F7553; --bad:#B3261E;
+  --maxw:980px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:"微软雅黑","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+  color:var(--ink); background:var(--light); margin:0; line-height:1.7;
+}
+:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+a{color:var(--teal)}
+.cf-page{max-width:var(--maxw);margin:0 auto;padding:28px 22px 140px}
+.cf-page h1{color:var(--dark);font-size:26px;margin:0 0 6px}
+.cf-page h2{color:var(--dark);font-size:19px;margin:26px 0 10px;border-left:4px solid var(--teal);padding-left:10px}
+.cf-page p{margin:8px 0}
+.cf-hero{background:linear-gradient(135deg,var(--dark),var(--teal));color:#fff;border-radius:16px;padding:22px 24px;margin-bottom:22px}
+.cf-hero h1{color:#fff}
+.cf-hero p{margin:6px 0 0;opacity:.94;font-size:14.5px}
+.cf-card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:12px 0}
+.cf-nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.cf-nav a{color:var(--dark);text-decoration:none;border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 13px;font-size:13.5px}
+.cf-nav a:hover{border-color:var(--teal);color:var(--teal)}
+.cf-toc a{display:block;color:var(--dark);text-decoration:none;padding:9px 0;border-bottom:1px dashed var(--line);font-size:14.5px}
+.cf-toc a:hover{color:var(--teal)}
+.cf-note{font-size:13px;color:var(--mute);background:#fff;border-left:3px solid var(--gold);padding:10px 12px;border-radius:0 8px 8px 0}
+body.cf-lock{overflow:hidden}
+.cf-dock{position:fixed;right:18px;bottom:18px;z-index:9000;display:flex;align-items:center;flex-direction:row;gap:8px;font-family:inherit}
+.cf-toggle{border:0;border-radius:999px;padding:10px 15px;background:linear-gradient(135deg,#14543C,#1F7553);color:#fff;font-weight:700;font-size:14px;line-height:1.2;cursor:pointer;
+  box-shadow:0 12px 28px rgba(14,59,43,.34);display:flex;align-items:center;gap:8px;transition:transform .2s,box-shadow .2s}
+.cf-toggle:hover{transform:translateY(-2px);box-shadow:0 16px 32px rgba(14,59,43,.42)}
+.cf-mark{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:rgba(255,255,255,.18);font-size:11px;letter-spacing:.5px}
+.cf-arrow{display:inline-block;transition:transform .2s;font-size:18px;line-height:1}
+.cf-dock.open .cf-arrow{transform:rotate(180deg)}
+.cf-tools{display:flex;align-items:center;gap:4px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px;box-shadow:0 12px 30px rgba(14,59,43,.18);animation:cfSlideIn .2s ease-out}
+.cf-tools[hidden],.cf-modal[hidden],.cf-danmaku[hidden]{display:none !important}
+@keyframes cfSlideIn{from{opacity:0;transform:translateX(12px)}to{opacity:1;transform:translateX(0)}}
+.cf-tool{display:flex;align-items:center;gap:6px;border:0;background:transparent;color:var(--dark);border-radius:999px;padding:6px 10px;font-size:13px;cursor:pointer;transition:background .15s,color .15s}
+.cf-tool:hover{background:var(--light);color:var(--teal)}
+.cf-tool.on{background:#e3f2e9;color:#0F5A3C}
+.cf-ico{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:linear-gradient(135deg,rgba(20,84,60,.14),rgba(31,117,83,.18));color:var(--teal);font-size:12px;font-weight:700}
+
+/* 弹窗 */
+.cf-modal{position:fixed;inset:0;background:rgba(8,24,18,.58);backdrop-filter:blur(3px);display:flex;align-items:center;justify-content:center;z-index:9500;padding:18px}
+.cf-modal-card{background:#fff;border-radius:16px;width:min(900px,100%);max-height:88vh;display:flex;flex-direction:column;overflow:hidden;border:1px solid rgba(20,84,60,.16);box-shadow:0 24px 70px rgba(7,26,18,.36)}
+.cf-modal-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 20px;background:linear-gradient(135deg,#0E3B2B,#14543C);color:#fff;flex:none}
+.cf-modal-title{margin:0;font-size:16px;font-weight:700}
+.cf-modal-close{border:0;background:rgba(255,255,255,.16);color:#fff;width:30px;height:30px;border-radius:50%;font-size:20px;line-height:1;cursor:pointer}
+.cf-modal-close:hover{background:rgba(255,255,255,.3)}
+.cf-modal-body{padding:18px 20px;overflow:auto;line-height:1.6;min-height:0}
+.cf-modal-foot{padding:12px 20px;border-top:1px solid var(--line);display:flex;gap:8px;flex-wrap:wrap;align-items:center;background:#f7fbf8;flex:none}
+.cf-sub{font-size:13px;color:var(--mute);margin:0 0 12px;line-height:1.7}
+.cf-sub code,.cf-ok code{background:#e6f1ea;color:#0F5A3C;padding:1px 6px;border-radius:4px;font-size:12px}
+.cf-ok-inline{color:#0F5A3C;font-weight:700}
+.cf-ok-inline a{font-weight:700}
+.cf-btn{border:1px solid var(--teal);background:var(--teal);color:#fff;border-radius:8px;padding:7px 14px;font-size:13px;cursor:pointer;text-decoration:none;transition:background .15s,border-color .15s}
+.cf-btn:hover{background:#0F4230;border-color:#0F4230;text-decoration:none}
+.cf-btn.ghost{background:#fff;color:var(--teal)}
+.cf-btn.ghost:hover{background:var(--light);border-color:var(--teal)}
+.cf-btn.danger{background:#fff;color:#8a3b31;border-color:rgba(179,38,30,.4)}
+.cf-btn.danger:hover{background:#fdecec;border-color:#8a3b31}
+.cf-check{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--ink);cursor:pointer}
+.cf-field{display:block;font-size:13px;color:var(--mute);margin-bottom:12px}
+.cf-field>span{display:block;margin-bottom:6px;font-weight:700;color:var(--dark)}
+.cf-field textarea,.cf-field input[type=text],.cf-field input[type=file],.cf-field input:not([type]){width:100%;border:1px solid var(--line);border-radius:8px;padding:9px 10px;font:inherit;font-size:13px;background:#fff;color:var(--ink)}
+.cf-field textarea{resize:vertical;min-height:150px;font-family:Consolas,"Courier New",monospace;line-height:1.6}
+.cf-preview{margin-top:12px;border:1px dashed rgba(20,84,60,.45);border-radius:10px;padding:12px;background:#f7fbf8}
+.cf-preview-head{font-size:12.5px;color:var(--mute);margin-bottom:8px}
+.cf-preview-table select{width:100%;min-width:74px;font-size:12px;border:1px solid var(--line);border-radius:6px;padding:3px;background:#fff;color:var(--dark)}
+.cf-preview .cf-btn{margin-top:10px}
+.cf-ok{background:#e9f4ee;border:1px solid #a9d5bd;border-left:4px solid #1F7553;border-radius:10px;padding:12px 14px;font-size:13.5px}
+.cf-ok b{color:#0F5A3C}
+.cf-ok p{margin:6px 0 0}
+.cf-json-preview{background:#0E3B2B;color:#D3EADF;border-radius:10px;padding:12px 14px;font-size:11.5px;line-height:1.6;max-height:240px;overflow:auto;margin:12px 0 0;white-space:pre-wrap;word-break:break-all}
+
+/* 名单表与考勤状态 */
+.cf-stats{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.cf-stat{background:#eef4f0;border:1px solid var(--line);border-radius:999px;padding:4px 11px;font-size:12px;color:var(--mute)}
+.cf-stat b{color:var(--dark);font-size:13px;margin-left:2px}
+.cf-toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
+.cf-search{border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-size:13px;min-width:210px;font-family:inherit}
+.cf-chips{display:flex;gap:6px;flex-wrap:wrap}
+.cf-chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:4px 11px;font-size:12px;cursor:pointer;color:var(--mute);font-family:inherit}
+.cf-chip:hover{border-color:var(--teal);color:var(--teal)}
+.cf-chip.on{background:var(--teal);border-color:var(--teal);color:#fff}
+.cf-table-scroll{overflow:auto;max-height:48vh;border:1px solid var(--line);border-radius:10px;margin:8px 0}
+.cf-table{width:100%;border-collapse:collapse;font-size:13px;margin:0}
+.cf-table th,.cf-table td{padding:8px 10px;border:0;border-bottom:1px solid #e6efe9;text-align:left;white-space:nowrap}
+.cf-table thead th{background:#e9f2ec;color:var(--dark);font-weight:700;position:sticky;top:0;z-index:1}
+.cf-table tbody tr:hover{background:#f7fbf8}
+.cf-table td input,.cf-table td select{font:inherit;font-size:12.5px;border:1px solid var(--line);border-radius:6px;padding:4px 6px;background:#fff;color:var(--ink)}
+.cf-remark{min-width:110px}
+.cf-status{cursor:pointer;font-weight:700}
+.cf-s-normal{background:#e3f2e9 !important;color:#0F5A3C !important;border-color:#a9d5bd !important}
+.cf-s-leave{background:#fff6e5 !important;color:#8a6e22 !important;border-color:#e8cf8b !important}
+.cf-s-absent{background:#fdecec !important;color:#8a3b31 !important;border-color:#e8b3ad !important}
+.cf-s-late{background:#eef0fb !important;color:#5b54c9 !important;border-color:#c2c3ec !important}
+.cf-s-early{background:#eef2f0 !important;color:#4C6258 !important;border-color:#c9d8d1 !important}
+.cf-s-other{background:#f5f1fb !important;color:#6e55a3 !important;border-color:#d8c8ee !important}
+.cf-empty{text-align:center;color:var(--mute);padding:22px !important}
+
+/* 弹幕与练习 */
+.cf-danmaku{position:fixed;inset:0;pointer-events:none;z-index:9200;overflow:hidden}
+.cf-danmaku-item{position:absolute;left:100%;white-space:nowrap;font-size:15px;font-weight:700;color:#fff;text-shadow:0 2px 7px rgba(0,0,0,.5);animation:cfDanmakuMove linear forwards}
+@keyframes cfDanmakuMove{from{transform:translateX(0)}to{transform:translateX(calc(-100vw - 100%))}}
+.cf-practice-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.cf-practice-card{display:block;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:linear-gradient(180deg,#fff,#f4faf6);color:var(--dark);font-size:13px;line-height:1.5;transition:transform .15s,border-color .15s}
+.cf-practice-card:hover{border-color:var(--teal);text-decoration:none;transform:translateY(-2px)}
+.cf-practice-card b{display:block;color:var(--teal);font-size:12px;margin-bottom:3px}
+.cf-toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);background:var(--dark);color:#fff;padding:9px 16px;border-radius:999px;font-size:13px;z-index:9700;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;box-shadow:0 10px 30px rgba(0,0,0,.2)}
+.cf-toast.show{opacity:1;transform:translate(-50%,0)}
+.cf-toast.warn{background:#8a5a12}
+@media (max-width:700px){
+  .cf-dock{right:10px;bottom:10px;flex-direction:column;align-items:flex-end}
+  .cf-tools{flex-wrap:wrap;justify-content:flex-end;border-radius:14px;max-width:calc(100vw - 20px)}
+  .cf-tool span:not(.cf-ico){display:none}
+  .cf-practice-grid{grid-template-columns:repeat(2,1fr)}
+  .cf-modal-foot .cf-btn{flex:1}
+}
+/* 云端师生互动 */
+.cf-live-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:#f4faf6;font-size:12.5px;margin-bottom:12px}
+.cf-live-head .cf-btn{margin-left:auto;padding:4px 10px;font-size:12px}
+.cf-badge{display:inline-block;padding:2px 9px;border-radius:999px;background:#e3f2e9;color:#0F5A3C;font-weight:700;font-size:12px}
+.cf-badge.teacher{background:#f6edd6;color:#6B4A0C}
+.cf-h4{margin:16px 0 8px;font-size:14px;color:var(--dark);border-left:3px solid var(--teal);padding-left:8px}
+.cf-live-list{max-height:220px;overflow:auto;border:1px solid var(--line);border-radius:8px}
+.cf-dm-row{display:flex;align-items:center;gap:10px;padding:7px 10px;border-bottom:1px solid var(--line);font-size:12.5px}
+.cf-dm-row:last-child{border-bottom:0}
+.cf-dm-nick{color:var(--teal);font-weight:700;white-space:nowrap;min-width:56px}
+.cf-dm-text{flex:1;word-break:break-word}
+.cf-dm-hide{border:1px solid var(--line);background:#fff;border-radius:5px;color:#8a3b31;cursor:pointer;font-size:11px;padding:2px 7px}
+.cf-dm-hidden{color:var(--mute);font-size:11px}
+.cf-q-row{display:flex;flex-direction:column;gap:5px;padding:9px 10px;border-bottom:1px solid var(--line);font-size:12.5px}
+.cf-q-row:last-child{border-bottom:0}
+.cf-q-row .cf-btn{align-self:flex-start;padding:2px 8px;font-size:11px}
+.cf-q-card{border:1px solid var(--line);border-radius:10px;padding:10px;min-height:80px}
+.cf-q-stem{font-weight:700;font-size:13.5px;margin-bottom:8px;line-height:1.5}
+.cf-q-opt{display:block;width:100%;text-align:left;margin:5px 0;padding:8px 10px;border:1px solid var(--line);border-radius:7px;background:#fff;color:var(--ink);font:inherit;font-size:13px;cursor:pointer}
+.cf-q-opt:hover{border-color:var(--teal);background:#eef7f2}
+.cf-q-opt.picked{border-color:var(--teal);background:#e3f2e9;font-weight:700}
+@media print{.cf-dock,.cf-modal,.cf-danmaku,.cf-toast{display:none !important}}
+
+/* ---- 演示包新增段落 A：本轮改造引入的界面类（基线样式表无对应规则） ---- */
+.cf-name{font-size:13px;font-weight:700;letter-spacing:.3px}
+.cf-warn{display:inline-block;color:#8a3b31;background:#fdecec;border:1px solid #e8b3ad;
+  border-radius:6px;padding:2px 8px;font-size:12.5px;font-weight:700}
+.cf-ok-inline{color:#0F5A3C !important}
+.cf-import-summary{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:#f4faf6;margin:10px 0}
+.cf-import-summary b{font-size:13.5px}
+.cf-issue-detail{margin:10px 0;border:1px solid var(--line);border-radius:10px;padding:8px 12px;background:#fff}
+.cf-issue-detail summary{cursor:pointer;font-size:13px;color:var(--teal);font-weight:700}
+.cf-issue-list{margin:8px 0 0;padding-left:18px;font-size:12.5px;line-height:1.9}
+.cf-issue-list li{margin:2px 0}
+.cf-issue-skip{color:#8a3b31}
+.cf-issue-skip::marker{color:#B3261E}
+.cf-issue-pending{color:#8a6e22}
+.cf-issue-pending::marker{color:#D9A441}
+.cf-preview .cf-row-bad td{background:#fdecec}
+.cf-preview .cf-row-warn td{background:#fff8e8}
+.cf-preview .cf-row-flag{color:#8a3b31;font-size:12px;max-width:220px}
+.cf-table .cf-row-bad td{background:#fdecec}
+.cf-table .cf-row-warn td{background:#fff8e8}
+.cf-table .cf-row-flag{color:#8a3b31;font-size:12px}
+
+/* ---- 演示包新增段落 B：375px 窄屏适配（NFR-10 可用性验收项：可点击区 ≥ 40×40 px） ---- */
+@media (max-width:420px){
+  .cf-dock{right:10px;bottom:10px;gap:6px}
+  .cf-toggle{padding:9px 12px;font-size:13px;min-height:44px}
+  .cf-modal{padding:8px}
+  .cf-modal-card{width:100%;max-height:92vh;border-radius:12px}
+  .cf-modal-head{padding:12px 14px}
+  .cf-modal-body{padding:14px}
+  .cf-modal-foot{padding:10px 14px;flex-wrap:wrap}
+  .cf-btn{flex:1 1 auto;min-height:40px}
+  .cf-table th,.cf-table td{font-size:12px;padding:6px 7px}
+  .cf-tools{max-width:calc(100vw - 84px)}
+  .cf-tool{padding:7px 8px;font-size:12px;min-height:40px}
+  .cf-page{padding:18px 14px 140px}
+  .cf-field input,.cf-field textarea,.cf-search{font-size:16px;min-height:40px}
+  /* 窄屏下把列表内的小控件补足到 40px 见方（NFR-10），横向仍随内容收缩 */
+  .cf-live-head .cf-btn{padding:10px 12px;font-size:12px;min-height:40px}
+  .cf-q-row .cf-btn{padding:10px 14px;font-size:12px;min-height:40px}
+  .cf-dm-hide{padding:9px 12px;font-size:12px;min-height:40px;min-width:40px}
+  .cf-chip{padding:10px 12px;font-size:12px;min-height:40px}
+  .cf-q-opt{padding:11px 10px;min-height:44px}
+  .cf-portal-hero{padding:18px 16px}
+  .cf-login-card{padding:16px}
+  .cf-role-switch button{min-height:44px}
+}
+
+/* ---- 演示包新增段落 C：对比度修正（NFR-10 可用性验收项） ----
+   v1.2 起深绿主题的渐变色尾色 #1F7553 上白字为 5.63:1，已高于 4.5:1；
+   本段保留后置覆盖写法，使悬浮条在深绿主题下保持一致的对比度表现。 */
+.cf-toggle{background:linear-gradient(135deg,#14543C,#1F7553)}
+.cf-toggle:hover{background:linear-gradient(135deg,#0F4230,#186046)}
+:focus-visible{outline-color:var(--teal)}
+
+/* ---- 演示包新增段落 D：v1.2 课堂入口页与登录卡片（深绿主题） ----
+   页面：pages/html教材/课堂入口.html、pages/html教材/发起课堂.html
+   设计：整页深绿渐变背景 + 白色卡片；大按钮、清晰留白；窄屏单列堆叠。 */
+.cf-portal{min-height:100vh;margin:0;padding:28px 18px 56px;
+  background:radial-gradient(circle at 18% 0%,#1B6B4C 0%,#0E3B2B 52%,#082A1F 100%);
+  color:var(--ink);display:flex;flex-direction:column;align-items:center;
+  font-family:"微软雅黑","PingFang SC","Microsoft YaHei",system-ui,sans-serif;line-height:1.65}
+.cf-portal a{color:var(--teal)}
+.cf-portal [hidden]{display:none !important}
+.cf-portal a.cf-btn{color:#fff;text-decoration:none;border:1px solid var(--teal);background:var(--teal)}
+.cf-portal a.cf-btn:hover{background:#0F4230;border-color:#0F4230;color:#fff}
+.cf-portal a.cf-btn.ghost{color:var(--teal);background:#fff;border-color:var(--teal)}
+.cf-portal a.cf-btn.ghost:hover{background:var(--light);color:var(--teal)}
+.cf-portal a.cf-btn.danger{color:#8a3b31;background:#fff;border-color:rgba(179,38,30,.4)}
+.cf-portal-hero{width:min(1020px,100%);color:#fff;text-align:center;margin-bottom:22px}
+.cf-portal-hero h1{margin:0 0 8px;font-size:28px;letter-spacing:1px;color:#fff}
+.cf-portal-hero p{margin:0;font-size:14.5px;color:#D3EADF}
+.cf-portal-badge{display:inline-block;margin-bottom:10px;padding:4px 12px;border-radius:999px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);font-size:12.5px;letter-spacing:1px}
+.cf-login-grid{width:min(1020px,100%);display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+.cf-login-card{background:#fff;border-radius:16px;padding:22px 22px 20px;border:1px solid var(--line);box-shadow:0 18px 46px rgba(3,20,14,.34);display:flex;flex-direction:column}
+.cf-login-card h2{margin:0 0 4px;font-size:19px;color:var(--dark);display:flex;align-items:center;gap:8px}
+.cf-login-card .cf-role-tag{display:inline-block;padding:2px 10px;border-radius:999px;font-size:12px;font-weight:700;background:#e3f2e9;color:#0F5A3C}
+.cf-login-card .cf-role-tag.stu{background:#f6edd6;color:#6B4A0C}
+.cf-login-card p.cf-lead{margin:4px 0 14px;font-size:13px;color:var(--mute)}
+.cf-login-card .cf-field{margin-bottom:12px}
+.cf-login-card .cf-field input,.cf-login-card .cf-field select{width:100%;border:1px solid var(--line);border-radius:8px;padding:10px 11px;font:inherit;font-size:14px;background:#fff;color:var(--ink)}
+.cf-login-card .cf-btn{width:100%;padding:11px 14px;font-size:14px;font-weight:700;border-radius:9px}
+.cf-login-card .cf-btn.ghost{font-weight:700}
+.cf-login-card .cf-alt{margin-top:10px;font-size:13px;color:var(--mute);text-align:center}
+.cf-login-card .cf-alt a{font-weight:700}
+.cf-portal-msg{margin:10px 0 0;padding:9px 12px;border-radius:8px;font-size:13px;display:none}
+.cf-portal-msg.ok{display:block;background:#e9f4ee;border:1px solid #a9d5bd;color:#0F5A3C}
+.cf-portal-msg.bad{display:block;background:#fdecec;border:1px solid #e8b3ad;color:#8a3b31}
+.cf-result{width:min(1020px,100%);margin-top:20px;background:#fff;border-radius:16px;padding:22px;border:1px solid var(--line);box-shadow:0 18px 46px rgba(3,20,14,.3)}
+.cf-result h2{margin:0 0 10px;font-size:19px;color:var(--dark)}
+.cf-result .cf-result-row{display:flex;flex-wrap:wrap;gap:14px;margin:10px 0 4px}
+.cf-result .cf-result-box{flex:1 1 170px;border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:#f4faf6}
+.cf-result .cf-result-box span{display:block;font-size:12px;color:var(--mute);margin-bottom:2px}
+.cf-result .cf-result-box b{font-size:22px;color:var(--dark);letter-spacing:1px}
+.cf-result ol{margin:8px 0 0;padding-left:20px;font-size:13.5px}
+.cf-result .cf-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.cf-result .cf-actions .cf-btn{text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.cf-role-switch{display:flex;gap:8px;margin-bottom:14px}
+.cf-role-switch button{flex:1;border:1px solid var(--line);background:#fff;border-radius:9px;padding:10px 8px;font:inherit;font-size:14px;font-weight:700;color:var(--mute);cursor:pointer}
+.cf-role-switch button.on{background:var(--teal);border-color:var(--teal);color:#fff}
+.cf-portal-foot{width:min(1020px,100%);margin-top:16px;font-size:12.5px;color:#C3E0D0;text-align:center}
+.cf-portal-foot a{color:#fff}
+.cf-live-entry-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin:6px 0 10px}
+.cf-live-entry-card{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#f4faf6}
+.cf-live-entry-card h4{margin:0 0 4px;font-size:14px;color:var(--dark)}
+.cf-live-entry-card p{margin:0 0 9px;font-size:12.5px;color:var(--mute)}
+.cf-live-entry-card .cf-btn{width:100%;text-decoration:none;display:inline-block;text-align:center}
+@media (max-width:520px){
+  .cf-portal{padding:20px 12px 44px}
+  .cf-portal-hero h1{font-size:22px}
+  .cf-login-card{padding:18px 16px}
+}
